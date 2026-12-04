@@ -210,6 +210,63 @@ textarea{min-height:64px;resize:vertical;line-height:1.5}
 .btn:disabled{opacity:.4;cursor:default}
 .status{font-size:13px;color:var(--muted)}
 
+/* editor v2: 표 형태 입력 */
+.editor{gap:16px}
+.ed-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ed-head h2{font-size:24px;font-weight:700;letter-spacing:-.025em}
+.ed-who{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.gate{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gate input{flex:1 1 150px;max-width:220px;width:auto}
+.ed-body{display:flex;flex-direction:column;gap:16px}
+.ed-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ed-bar .r{display:flex;align-items:center;gap:10px}
+.btn.sm{padding:6px 14px;font-size:13px}
+.sform{background:var(--bg);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sform input{background:var(--surface)}
+.sform-h{font-size:14px;font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sgrid .w2{grid-column:span 2}
+@media (max-width:640px){.sgrid{grid-template-columns:1fr 1fr}.sgrid .w2{grid-column:1/-1}}
+.wtop{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+label.inl{flex-direction:row;align-items:center;gap:8px;font-size:13px}
+label.inl input{width:auto}
+details.more>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);padding:8px 0;list-style:none;user-select:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"";display:inline-block;width:0;height:0;border:4px solid transparent;border-left:5px solid currentColor;margin-right:7px;vertical-align:1px}
+details.more[open]>summary::before{transform:rotate(90deg);transform-origin:2px 4px}
+.wtop details[open]{flex-basis:100%}
+.wtop details .grid-f{margin-top:4px}
+.rh,.wrow,.srow{display:grid;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.wtbl .rh,.wrow{grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr) minmax(0,.6fr) minmax(0,1fr) minmax(0,1.9fr)}
+.stbl .rh,.srow{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr)}
+.rh{font-size:12px;color:var(--muted);font-weight:600;padding:0 0 8px;align-items:end}
+.rh .n,.f input{text-align:right}
+.nm{display:flex;gap:10px;min-width:0;padding-top:7px}
+.nm i{width:8px;height:8px;border-radius:50%;flex:none;margin-top:6px}
+.nm b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.nm small{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:12px;color:var(--muted);margin-top:2px}
+.tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:980px;background:var(--accent-soft);color:var(--accent-ink)}
+.f{gap:3px}
+.f input{font-variant-numeric:tabular-nums}
+.prev{text-align:right}
+.prev b{color:var(--accent-ink);font-weight:600}
+.f textarea{min-height:39px;height:39px;resize:none;overflow:hidden}
+.fee{padding-top:9px;font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.fee small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.ml{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.savebar{position:sticky;bottom:0;background:var(--surface);padding:12px 0 4px;display:flex;gap:10px;align-items:center;z-index:2}
+.srow-list .row .btn{padding:5px 12px;font-size:12px}
+@media (max-width:760px){
+  .rh{display:none}
+  .wrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrow .f-r{grid-column:1/-1}
+  .srow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrow .nm,.wrow .cm,.srow .nm,.srow .fee{grid-column:1/-1}
+  .ml{position:static;width:auto;height:auto;clip:auto}
+  .nm{padding-top:4px}
+  .fee{text-align:left;padding-top:0}
+}
+
 /* print: A4 보고용 */
 @media print{
   :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
@@ -312,44 +369,59 @@ textarea{min-height:64px;resize:vertical;line-height:1.5}
   </div>
 
   <section id="editor" class="editor">
-    <div class="sec-head"><h2>데이터 입력</h2><p id="edWho">수정 비밀번호를 아는 분만 고칠 수 있어요</p></div>
-    <div id="gate" class="form"><div class="grid-f"><label for="who">이름<input id="who" autocomplete="name" placeholder="수정 기록에 남을 이름"></label><label for="pw">수정 비밀번호<input type="password" id="pw" autocomplete="current-password"></label></div>
-      <div class="actions"><button class="btn" id="pwBtn">확인</button><span class="status" id="pwStatus"></span></div></div>
-    <div id="edBody" hidden style="display:flex;flex-direction:column;gap:18px">
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="weekly" aria-selected="true">주간 실적</button>
-      <button class="tab" role="tab" data-tab="shows" aria-selected="false">공연 관리</button>
-      <button class="tab" role="tab" data-tab="settle" aria-selected="false">최종 정산</button>
-      <button class="tab" role="tab" data-tab="logs" aria-selected="false">수정 기록</button>
+    <div class="ed-head"><h2>데이터 입력</h2><div class="ed-who" id="edWho"></div></div>
+    <div id="gate" class="gate">
+      <input id="who" autocomplete="name" placeholder="이름" aria-label="이름">
+      <input type="password" id="pw" autocomplete="current-password" placeholder="수정 비밀번호" aria-label="수정 비밀번호">
+      <button class="btn" id="pwBtn">확인</button><span class="status" id="pwStatus"></span>
+    </div>
+    <div id="edBody" class="ed-body" hidden>
+    <div class="ed-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="weekly" aria-selected="true">주간 실적</button>
+        <button class="tab" role="tab" data-tab="shows" aria-selected="false">공연</button>
+        <button class="tab" role="tab" data-tab="settle" aria-selected="false">최종 정산</button>
+        <button class="tab" role="tab" data-tab="logs" aria-selected="false">수정 기록</button>
+      </div>
+      <div class="r"><span class="status" id="edMsg" role="status"></span><button class="btn sm" id="addShow" type="button">+ 공연 추가</button></div>
+    </div>
+
+    <div id="showForm" class="sform" hidden>
+      <div class="sform-h" id="sFormT">새 공연</div>
+      <div class="sgrid">
+        <label for="sName" class="w2">공연명<input id="sName" placeholder="연극 <낙타상자>"></label>
+        <label for="sSeries" class="w2">시리즈<input id="sSeries" placeholder="DSAC 아트 셀렉션"></label>
+        <label for="sDate">공연일(첫 회)<input type="date" id="sDate"></label>
+        <label for="sOpen">판매 오픈일<input type="date" id="sOpen"></label>
+        <label for="sSessions">회차<input type="number" id="sSessions" min="1" value="1"></label>
+        <label for="sSeats">총 좌석(전 회차)<input type="number" id="sSeats" min="1"></label>
+      </div>
+      <div class="actions"><button class="btn" id="sSave">추가</button><button class="btn ghost" id="sCancel" type="button">닫기</button><span class="status" id="sStatus"></span></div>
     </div>
 
     <div data-pane="weekly" class="form">
-      <div class="grid-f">
-        <label for="wDate">기준일<input type="date" id="wDate"></label>
-        <label for="wBase">기 수입금(이전 공연, 원)<input type="number" min="0" id="wBase"></label>
-        <label for="wGoal">연간 목표금액(원)<input type="number" min="0" id="wGoal"></label>
+      <div class="wtop">
+        <label class="inl" for="wDate">기준일<input type="date" id="wDate"></label>
+        <details class="more" id="baseBox"><summary>수입금 기준 · 목표</summary>
+          <div class="grid-f"><label for="wBase">기 수입금(원)<input type="number" min="0" id="wBase"></label><label for="wGoal">연간 목표(원)<input type="number" min="0" id="wGoal"></label></div>
+        </details>
       </div>
-      <div class="subhead">공연별 실적 · 코멘트</div>
-      <div id="wRows"></div>
-      <div class="actions"><button class="btn" id="wSave">저장</button><span class="status" id="wStatus"></span></div>
+      <div class="wtbl">
+        <div class="rh"><span>공연</span><span class="n">유료 누적</span><span class="n">초대 누적</span><span class="n">누적 매출(원)</span><span>코멘트</span></div>
+        <div id="wRows"></div>
+      </div>
+      <div class="savebar"><button class="btn" id="wSave">저장</button><span class="status" id="wStatus"></span></div>
     </div>
 
     <div data-pane="shows" class="form" hidden>
-      <div class="list" id="showList"></div>
-      <div class="grid-f">
-        <label for="sSeries">시리즈<input id="sSeries" placeholder="예: DSAC 아트 셀렉션"></label>
-        <label for="sName" style="grid-column:span 2">공연명<input id="sName" placeholder="예: 연극 <낙타상자>"></label>
-        <label for="sDate">공연일(첫 회)<input type="date" id="sDate"></label>
-        <label for="sSessions">회차 수<input type="number" id="sSessions" min="1" value="1"></label>
-        <label for="sSeats">총 좌석 수<input type="number" id="sSeats" min="1" placeholder="회차당 좌석 × 회차"></label>
-        <label for="sOpen">판매 오픈일<input type="date" id="sOpen"></label>
-      </div>
-      <div class="actions"><button class="btn" id="sSave">공연 추가</button><button class="btn ghost" id="sCancel" hidden>수정 취소</button><span class="status" id="sStatus"></span></div>
+      <div class="list srow-list" id="showList"></div>
     </div>
-  <div data-pane="settle" class="form" hidden>
-      <p class="status" style="margin:0">공연이 끝나고 정산이 확정되면 공연별로 전체 판매금과 수수료를 뺀 실제 수익금을 입력해 주세요. 수수료는 자동으로 계산돼요.</p>
-      <div id="sRows"></div>
-      <div class="actions"><button class="btn" id="stSave">정산 저장</button><span class="status" id="stStatus"></span></div>
+    <div data-pane="settle" class="form" hidden>
+      <div class="stbl">
+        <div class="rh"><span>공연</span><span class="n">전체 판매금(원)</span><span class="n">실제 수익금(원)</span><span class="n">수수료</span></div>
+        <div id="sRows"></div>
+      </div>
+      <div class="savebar"><button class="btn" id="stSave">정산 저장</button><span class="status" id="stStatus"></span></div>
     </div>
     <div data-pane="logs" class="form" hidden><div class="logs" id="logList"></div></div>
     </div>
@@ -529,8 +601,12 @@ function renderEditor(C){
   if($("edBody").hidden)return;
   if(!$("wDate").value)$("wDate").value=today();
   renderWeekly(false);renderLogs();if(!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#sRows")))renderSettle();
-  $("showList").innerHTML=sortedShows().map(s=>`<div class="row"><div><div>${esc(s.name)}</div><div class="m">${esc(s.series)} · ${md(s.date)} · ${fmt(s.sessions||1)}회 · ${fmt(s.seats)}석 · ${s.openDate?md(s.openDate)+" 오픈":""}</div></div>
-    <div class="actions" style="flex:none"><button class="btn ghost" data-edit="${s.id}">수정</button><button class="btn danger" data-del="${s.id}">${delArm===s.id?"정말 삭제":"삭제"}</button></div></div>`).join("")||`<p class="empty">등록된 공연이 없어요.</p>`;
+  const td=today(),all=sortedShows(),live=all.filter(s=>s.date>=td),past=all.filter(s=>s.date<td).reverse();
+  const sRow=s=>`<div class="row"><div><div>${esc(s.name)}</div><div class="m">${[esc(s.series),md(s.date),fmt(s.sessions||1)+"회",fmt(s.seats)+"석",s.openDate?md(s.openDate)+" 오픈":""].filter(Boolean).join(" · ")}</div></div>
+    <div class="actions" style="flex:none"><button class="btn ghost" data-edit="${s.id}">수정</button><button class="btn danger" data-del="${s.id}">${delArm===s.id?"정말 삭제":"삭제"}</button></div></div>`;
+  const po=$("pastShows")?$("pastShows").open:false;
+  $("showList").innerHTML=(live.map(sRow).join("")||`<p class="empty">예정·판매 중인 공연이 없어요.</p>`)
+    +(past.length?`<details class="more" id="pastShows"${po?" open":""}><summary>종료 공연 ${past.length}편</summary><div class="list">${past.map(sRow).join("")}</div></details>`:"");
 }
 function ft(t){const m=/^\d{4}-(\d\d)-(\d\d)\s*(.*)$/.exec(t||"");return m?`${+m[1]}. ${+m[2]}. ${m[3]}`:(t||"")}
 // 입력 대상: 판매 중인 공연 + 기준일 전 21일 안에 끝난 공연(최종 실적 입력용)
@@ -540,20 +616,25 @@ function entryShows(d){return sortedShows().filter(s=>(!s.openDate||s.openDate<=
 function renderSettle(){
   const el=$("sRows");if(!el)return;
   const keep={};el.querySelectorAll("input").forEach(i=>keep[i.id]=i.value);
+  const po=$("doneSettle")?$("doneSettle").open:false;
   const d=today(),list=sortedShows().filter(s=>s.date<=d).reverse();
-  el.innerHTML=list.length?list.map(s=>{const st=S.settle[s.id],last=snap(s.id,"9999-12-31");
+  const feeTxt=(g,n)=>g!==""&&n!==""?won(Number(g)-Number(n))+(Number(g)?`<small>${((Number(g)-Number(n))/Number(g)*100).toFixed(1)}%</small>`:""):"–";
+  const row=s=>{const st=S.settle[s.id],last=snap(s.id,"9999-12-31");
     const g=keep["g_"+s.id]??(st?st.gross:(last?last.revenue:"")),n=keep["e_"+s.id]??(st?st.net:"");
-    const fee=g!==""&&n!==""?Number(g)-Number(n):null;
-    return `<div class="entry"><div class="nm">${esc(s.name)}<small>${md(s.date)} 공연 · ${st?`정산 완료(${md(st.date)})`:last?`마지막 누적 매출 ${won(last.revenue)} · 정산 전`:"실적 없음"}</small></div>
-      <label for="g_${s.id}">전체 판매금(원)<input type="number" min="0" id="g_${s.id}" data-sid="${s.id}" value="${esc(g)}"></label>
-      <label for="e_${s.id}">실제 수익금(원)<input type="number" min="0" id="e_${s.id}" data-sid="${s.id}" value="${esc(n)}"></label>
-      <label>수수료<span class="num fee" id="f_${s.id}" style="font-size:14px;color:var(--ink);font-weight:600;padding:9px 0">${fee===null?"–":won(fee)+(Number(g)?` (${(fee/Number(g)*100).toFixed(1)}%)`:"")}</span></label></div>`}).join(""):'<p class="empty">아직 끝난 공연이 없어요.</p>';
-  el.querySelectorAll("input").forEach(i=>i.oninput=()=>{const id=i.dataset.sid,g=$("g_"+id).value,n=$("e_"+id).value;
-    $("f_"+id).textContent=g!==""&&n!==""?won(Number(g)-Number(n))+(Number(g)?` (${((Number(g)-Number(n))/Number(g)*100).toFixed(1)}%)`:""):"–"});
+    return `<div class="srow"><div class="nm"><i style="background:${colorOf(s.id)}"></i><div><b>${esc(s.name)}</b><small>${md(s.date)}${st?` · <span class="tag">${md(st.date)} 정산</span>`:last?"":" · 실적 없음"}</small></div></div>
+      <label class="f" for="g_${s.id}"><span class="ml">전체 판매금(원)</span><input type="number" min="0" id="g_${s.id}" data-sid="${s.id}" value="${esc(g)}" aria-label="전체 판매금"></label>
+      <label class="f" for="e_${s.id}"><span class="ml">실제 수익금(원)</span><input type="number" min="0" id="e_${s.id}" data-sid="${s.id}" value="${esc(n)}" aria-label="실제 수익금"></label>
+      <div class="fee"><span class="ml">수수료 </span><span id="f_${s.id}">${feeTxt(g,n)}</span></div></div>`};
+  const todo=list.filter(s=>!S.settle[s.id]),done=list.filter(s=>S.settle[s.id]);
+  el.innerHTML=list.length?(todo.map(row).join("")||'<p class="empty" style="padding:10px 0">정산할 공연이 없어요.</p>')
+    +(done.length?`<details class="more" id="doneSettle"${po?" open":""}><summary>정산 완료 ${done.length}편</summary>${done.map(row).join("")}</details>`:""):'<p class="empty">아직 끝난 공연이 없어요.</p>';
+  el.querySelectorAll("input").forEach(i=>i.oninput=()=>{const id=i.dataset.sid;$("f_"+id).innerHTML=feeTxt($("g_"+id).value,$("e_"+id).value)});
 }
 function renderLogs(){
   const el=$("logList");if(!el)return;
-  el.innerHTML=S.logs.length?S.logs.map(l=>`<div class="row"><span class="t">${esc(ft(l.time))}</span><span class="n">${esc(l.name)}</span><span>${esc(l.text)}</span></div>`).join(""):'<p class="empty">아직 수정 기록이 없어요.</p>';
+  const lr=l=>`<div class="row"><span class="t">${esc(ft(l.time))}</span><span class="n">${esc(l.name)}</span><span>${esc(l.text)}</span></div>`;
+  const po=$("moreLogs")?$("moreLogs").open:false;
+  el.innerHTML=S.logs.length?S.logs.slice(0,10).map(lr).join("")+(S.logs.length>10?`<details class="more" id="moreLogs"${po?" open":""}><summary>이전 기록 ${S.logs.length-10}건</summary><div class="logs">${S.logs.slice(10).map(lr).join("")}</div></details>`:""):'<p class="empty">아직 수정 기록이 없어요.</p>';
 }
 function renderWeekly(reset){
   const d=$("wDate").value;if(!d)return;
@@ -564,17 +645,22 @@ function renderWeekly(reset){
   lastWDate=d;
   const list=entryShows(d);
   const focus=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#wRows")?document.activeElement.id:null;
+  const prevTxt=(pv,cur,unit)=>{if(pv==null)return "";const dv=cur===""?0:Number(cur)-pv;return `직전 ${fmt(pv)}${unit}${dv?` · <b>${dv>0?"+":""}${fmt(dv)}</b>`:""}`};
   $("wRows").innerHTML=list.length?list.map(s=>{
     const ex=S.reports.find(r=>r.showId===s.id&&r.date===d),pv=snap(s.id,d),nt=S.notes[`${s.id}_${d}`]||"";
     const pn=Object.keys(S.notes).filter(k=>k.startsWith(s.id+"_")&&k.slice(s.id.length+1)<d).sort().pop();
-    const ended=s.date<d;
-    const hint=[ended?`<b style="color:var(--accent-ink)">공연 종료 · 최종 판매 실적을 입력해 주세요</b>`:"",ex?"":pv?`직전 ${md(pv.date)} 값을 미리 채웠어요. 바뀐 숫자로 고쳐 주세요`:"첫 입력"].filter(Boolean).join(" · ");
+    const dd=diff(s.date,d),ended=dd<0;
+    const pvx=S.reports.filter(r=>r.showId===s.id&&r.date<d).sort((a,b)=>a.date<b.date?-1:1).pop()||null;
     const v=(k,def)=>esc(keep[k]??def);
-    return `<div class="entry"><div class="nm">${esc(s.name)}<small>${md(s.date)}${hint?" · "+hint:""}</small></div>
-      <label for="t_${s.id}">유료 판매매수(누적)<input type="number" min="0" id="t_${s.id}" value="${v("t_"+s.id,ex?ex.tickets:pv?pv.tickets:"")}">${pv&&!ex?`<span class="prev">직전 ${fmt(pv.tickets)}매</span>`:""}</label>
-      <label for="i_${s.id}">초대(누적)<input type="number" min="0" id="i_${s.id}" value="${v("i_"+s.id,ex?(ex.invites||0):pv?(pv.invites||0):"")}">${pv&&!ex?`<span class="prev">직전 ${fmt(pv.invites||0)}매</span>`:""}</label>
-      <label for="r_${s.id}">누적 매출(원)<input type="number" min="0" id="r_${s.id}" value="${v("r_"+s.id,ex?ex.revenue:pv?pv.revenue:"")}">${pv&&!ex?`<span class="prev">직전 ${won(pv.revenue)}</span>`:""}</label>
-      <label class="cm" for="n_${s.id}">코멘트<textarea id="n_${s.id}" placeholder="${pn?esc("지난 코멘트("+md(pn.slice(s.id.length+1))+"): "+S.notes[pn]):"프로모션, 이슈, 다음 주 계획"}">${v("n_"+s.id,nt)}</textarea></label></div>`}).join(""):`<p class="empty">이 날짜에 판매 중인 공연이 없어요.</p>`;
+    const num=(k,lab,val,prev,unit)=>`<label class="f f-${k}" for="${k}_${s.id}"><span class="ml">${lab}</span><input type="number" min="0" id="${k}_${s.id}" value="${v(k+"_"+s.id,val)}" aria-label="${lab}"${prev!=null?` data-prev="${prev}" data-unit="${unit}"`:""}><span class="prev">${prevTxt(prev,keep[k+"_"+s.id]??val,unit)}</span></label>`;
+    return `<div class="wrow"><div class="nm"><i style="background:${colorOf(s.id)}"></i><div><b>${esc(s.name)}</b><small>${md(s.date)} ${ended?'<span class="tag">종료 · 최종 실적</span>':dd===0?'<span class="tag">D-day</span>':`· D-${dd}`}${!ex&&!pv?" · 첫 입력":""}</small></div></div>
+      ${num("t","유료 누적",ex?ex.tickets:pv?pv.tickets:"",pvx?pvx.tickets:null,"매")}
+      ${num("i","초대 누적",ex?(ex.invites||0):pv?(pv.invites||0):"",pvx?(pvx.invites||0):null,"매")}
+      ${num("r","누적 매출(원)",ex?ex.revenue:pv?pv.revenue:"",pvx?pvx.revenue:null,"")}
+      <label class="f cm" for="n_${s.id}"><span class="ml">코멘트</span><textarea rows="1" id="n_${s.id}" aria-label="코멘트" placeholder="${pn?esc(md(pn.slice(s.id.length+1))+": "+S.notes[pn]):"코멘트"}">${v("n_"+s.id,nt)}</textarea></label></div>`}).join(""):`<p class="empty" style="padding:12px 0">이 날짜에 판매 중인 공연이 없어요.</p>`;
+  $("wRows").querySelectorAll("input[data-prev]").forEach(inp=>inp.addEventListener("input",()=>{inp.nextElementSibling.innerHTML=prevTxt(Number(inp.dataset.prev),inp.value,inp.dataset.unit)}));
+  const grow=t=>{t.style.height="auto";t.style.height=Math.max(39,t.scrollHeight+2)+"px"};
+  $("wRows").querySelectorAll("textarea").forEach(t=>{grow(t);t.addEventListener("input",()=>grow(t))});
   if(focus&&$(focus))$(focus).focus();
 }
 
@@ -587,7 +673,7 @@ function bindSettle(){
       if(gv===""||nv===""){return}
       if(!st||st.gross!==Number(gv)||st.net!==Number(nv))ops.push({type:"settle",showId:s.id,gross:Number(gv),net:Number(nv),date:today()});
     });
-    if(!ops.length){$("stStatus").textContent="바뀐 정산 내용이 없어요. 전체 판매금과 실제 수익금을 둘 다 넣어 주세요.";return}
+    if(!ops.length){$("stStatus").textContent="바뀐 정산 내용이 없어요.";return}
     $("stSave").disabled=true;$("stStatus").textContent="저장 중…";
     try{await post(ops);$("sRows").innerHTML="";renderSettle();$("stStatus").textContent=`${ops.length}개 공연의 정산을 저장했어요.`}catch(e){$("stStatus").textContent=errMsg(e)}
     $("stSave").disabled=false;
@@ -619,21 +705,25 @@ function bindEditor(){
     }catch(e){$("wStatus").textContent=errMsg(e)}
     $("wSave").disabled=false;
   };
-  const clearShow=()=>{editId=null;["sSeries","sName","sDate","sSeats","sOpen"].forEach(k=>$(k).value="");$("sSessions").value=1;$("sSave").textContent="공연 추가";$("sCancel").hidden=true};
-  $("sCancel").onclick=clearShow;
+  const clearShow=()=>{editId=null;["sSeries","sName","sDate","sSeats","sOpen"].forEach(k=>$(k).value="");$("sSessions").value=1;$("sSave").textContent="추가";$("sFormT").textContent="새 공연";$("sStatus").textContent="";$("showForm").hidden=true};
+  const openShow=()=>{$("showForm").hidden=false;$("addShow").hidden=true;$("edMsg").textContent="";$("showForm").scrollIntoView({block:"nearest",behavior:"smooth"});$("sName").focus()};
+  $("addShow").onclick=()=>{clearShow();openShow()};
+  $("sCancel").onclick=()=>{clearShow();$("addShow").hidden=false};
   $("sSave").onclick=async()=>{
     const v={series:$("sSeries").value.trim(),name:$("sName").value.trim(),date:$("sDate").value,sessions:Number($("sSessions").value||1),seats:Number($("sSeats").value||0),openDate:$("sOpen").value};
-    if(!v.name||!v.date||!v.seats){$("sStatus").textContent="공연명, 공연일, 총 좌석 수는 꼭 입력해 주세요.";return}
+    if(!v.name||!v.date||!v.seats){$("sStatus").textContent="공연명, 공연일, 총 좌석은 꼭 넣어 주세요.";return}
     const id=editId||("s"+Date.now().toString(36));
-    try{await post([{type:"show",id,...v}]);$("sStatus").textContent=editId?"공연 정보를 수정했어요.":"공연을 추가했어요.";clearShow()}
+    const was=editId;$("sSave").disabled=true;$("sStatus").textContent="저장 중…";
+    try{await post([{type:"show",id,...v}]);clearShow();$("addShow").hidden=false;$("edMsg").textContent=was?"공연 정보를 수정했어요.":"공연을 추가했어요."}
     catch(e){$("sStatus").textContent=errMsg(e)}
+    $("sSave").disabled=false;
   };
   $("showList").onclick=async e=>{
     const ed=e.target.closest("[data-edit]"),dl=e.target.closest("[data-del]");
-    if(ed){const s=S.shows[ed.dataset.edit];editId=ed.dataset.edit;$("sSeries").value=s.series||"";$("sName").value=s.name||"";$("sDate").value=s.date||"";$("sSessions").value=s.sessions||1;$("sSeats").value=s.seats||"";$("sOpen").value=s.openDate||"";$("sSave").textContent="수정 저장";$("sCancel").hidden=false;$("sName").focus()}
+    if(ed){const s=S.shows[ed.dataset.edit];editId=ed.dataset.edit;$("sSeries").value=s.series||"";$("sName").value=s.name||"";$("sDate").value=s.date||"";$("sSessions").value=s.sessions||1;$("sSeats").value=s.seats||"";$("sOpen").value=s.openDate||"";$("sSave").textContent="수정 저장";$("sFormT").textContent="공연 수정";$("sStatus").textContent="";openShow()}
     if(dl){const id=dl.dataset.del;
       if(delArm!==id){delArm=id;render();return}
-      delArm=null;try{await post([{type:"deleteShow",id}]);$("sStatus").textContent="공연과 실적을 삭제했어요."}catch(err){$("sStatus").textContent="삭제하지 못했어요."}}
+      delArm=null;try{await post([{type:"deleteShow",id}]);$("edMsg").textContent="공연과 실적을 삭제했어요."}catch(err){$("edMsg").textContent="삭제하지 못했어요."}}
   };
 }
 
@@ -679,7 +769,7 @@ async function unlock(pw,quiet,who){
   if(!who){$("pwStatus").textContent="이름을 입력해 주세요. 수정 기록에 남아요.";$("who").focus();return}
   if(!pw){$("pwStatus").textContent="비밀번호를 입력해 주세요.";return}
   $("pwBtn").disabled=true;if(!quiet)$("pwStatus").textContent="확인 중…";
-  try{await call({password:pw,check:true});pwMem=pw;whoMem=who;setPw(pw);setWho(who);$("edWho").innerHTML=`<b>${esc(who)}</b> 님으로 수정 중 · <button class="tbtn" id="switchWho" type="button" style="padding:3px 10px;font-size:12px">다른 이름으로</button>`;$("switchWho").onclick=()=>{setPw("");pwMem="";$("edBody").hidden=true;$("gate").hidden=false;$("pw").value="";$("edWho").textContent="수정 비밀번호를 아는 분만 고칠 수 있어요"};$("gate").hidden=true;$("edBody").hidden=false;$("wDate").value=today();lastWDate=null;render()}
+  try{await call({password:pw,check:true});pwMem=pw;whoMem=who;setPw(pw);setWho(who);$("edWho").innerHTML=`<span><b style="color:var(--ink)">${esc(who)}</b> 님</span><button class="tbtn" id="switchWho" type="button" style="padding:3px 10px;font-size:12px">로그아웃</button>`;$("switchWho").onclick=()=>{setPw("");pwMem="";$("edBody").hidden=true;$("gate").hidden=false;$("pw").value="";$("edWho").textContent=""};$("gate").hidden=true;$("edBody").hidden=false;$("wDate").value=today();lastWDate=null;render()}
   catch(e){setPw("");$("pwStatus").textContent=quiet?"":(e&&e.code==="wrong_password"?"비밀번호가 맞지 않아요.":"확인하지 못했어요. 잠시 후 다시 시도해 주세요.")}
   $("pwBtn").disabled=false;
 }
