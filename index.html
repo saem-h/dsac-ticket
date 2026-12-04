@@ -612,7 +612,7 @@ function render(){
   const bar=r=>`<span class="mini">${pct(r.rate)}<em><b style="width:${Math.min(100,r.rate*100)}%;background:${r.color}"></b></em></span>`;
   $("tbl").innerHTML=tr.length?`<table class="wtb"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup><thead><tr><th>공연</th><th>공연일</th><th>판매율</th><th>유료 / 좌석</th><th>주간 증감</th><th>누적 매출</th><th class="cc">코멘트</th></tr></thead><tbody>${
     tr.map(r=>`<tr class="rx${openDet.has(r.id)?" open":""}" data-id="${r.id}" tabindex="0" aria-expanded="${openDet.has(r.id)}"><td><div class="nmc"><i style="background:${r.color}"></i><div><span>${esc(r.name)}${r.ph==="ended"?' <span class="pill">종료</span>':""}</span><small class="sub">상세<b class="chev"></b></small></div></div></td><td class="num">${md(r.date)} · ${r.ph==="ended"?"종료":r.dday===0?"D-DAY":"D-"+r.dday}</td><td class="num">${bar(r)}</td><td class="num"><b>${fmt(r.t)}</b> <span class="mu">/ ${fmt(r.seats)}</span></td><td class="num">${d(r.dT)}</td><td class="num">${fmt(r.rev)}</td><td class="cc">${r.note.trim()?esc(r.note):'<span class="mu">–</span>'}</td></tr><tr class="det"${openDet.has(r.id)?"":" hidden"} data-det="${r.id}"><td colspan="7">${detail(r,C)}</td></tr>`).join("")
-  }</tbody><tfoot><tr><td>합계 <small class="sub num" style="display:inline;margin-left:6px">초대 ${fmt(sumI)}</small></td><td></td><td class="num">${sumS?pct(sumT/sumS):"–"}</td><td class="num">${fmt(sumT)} <span class="mu">/ ${fmt(sumS)}</span></td><td class="num">${d(sumD)}</td><td class="num">${fmt(sumR)}</td><td></td></tr></tfoot></table>
+  }</tbody></table>
   <div class="mtbl">${tr.map(r=>`<div class="mrow rx${openDet.has(r.id)?" open":""}" data-id="${r.id}">
     <div class="mh"><div class="nmc"><i style="background:${r.color}"></i><span>${esc(r.name)}</span></div><span class="md">${r.ph==="ended"?"종료":r.dday===0?"D-DAY":"D-"+r.dday}</span></div>
     <div class="mg">
@@ -621,8 +621,6 @@ function render(){
       <div><span>누적 매출</span><b class="num">${fmt(r.rev)}</b></div>
       <div><span>평균 객단가</span><b class="num">${r.t?fmt(Math.round(r.rev/r.t)):"–"}</b></div>
     </div>${r.note.trim()?`<div class="mcmt">${esc(r.note)}</div>`:""}<span class="sub mmore">상세<b class="chev"></b></span><div class="mdet"${openDet.has(r.id)?"":" hidden"} data-det="${r.id}">${detail(r,C)}</div></div>`).join("")}
-    <div class="mrow mtot"><div class="mh"><span>합계</span><span class="md">${tr.length}편</span></div>
-    <div class="mg"><div><span>판매율</span><b class="num">${sumS?pct(sumT/sumS):"–"}</b></div><div><span>유료 매수</span><b class="num">${fmt(sumT)}<small>/${fmt(sumS)}</small></b><small class="num">초대 ${fmt(sumI)} · 주간 ${d(sumD)}</small></div><div><span>누적 매출</span><b class="num">${fmt(sumR)}</b></div><div><span>평균 객단가</span><b class="num">${sumT?fmt(Math.round(sumR/sumT)):"–"}</b></div></div></div>
   </div>`:`<p class="empty" style="padding:20px">기준일에 판매 중인 공연이 없어요.</p>`;
 
   $("tbl").onclick=e=>{const x=e.target.closest(".rx");if(!x)return;const id=x.dataset.id;
