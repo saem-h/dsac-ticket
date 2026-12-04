@@ -34,7 +34,7 @@
   --s1:#21A0B2; --s2:#D95926; --s3:#9085E9; --s4:#C98500; --s5:#D55181; --s6:#008300; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;letter-spacing:-.01em;padding:0 16px;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding-block:32px 72px;display:flex;flex-direction:column;gap:56px}
+.wrap{max-width:1360px;margin:0 auto;padding-block:32px 72px;display:flex;flex-direction:column;gap:56px}
 h1,h2,h3{margin:0;text-wrap:balance;font-family:var(--f-display)}
 .num{font-variant-numeric:tabular-nums}
 .eyebrow{font-size:13px;color:var(--muted);font-weight:500}
@@ -184,7 +184,10 @@ tfoot td{font-weight:700;border-bottom:0}
 .settle b{font-weight:600;color:var(--ink)}
 .settle b.plus{color:var(--accent-ink)}
 .end-row{align-items:flex-start!important}
-.wtb{min-width:760px;font-size:17px}
+.wtb{min-width:1080px;font-size:17px}
+.wtb th.cc,.wtb td.cc{text-align:left;white-space:pre-wrap;width:32%;min-width:280px;font-size:15px;line-height:1.55;color:var(--ink2);border-left:1px solid var(--line)}
+.wtb th.cc{font-size:13px;color:var(--muted);font-weight:600}
+.mcmt{font-size:14px;color:var(--ink2);background:var(--bg);border-radius:10px;padding:10px 12px;white-space:pre-wrap;line-height:1.55}
 .wtb th{font-size:13px;padding:14px 20px}
 .wtb td{padding:20px 20px}
 .wtb td:first-child{min-width:240px}
@@ -347,7 +350,7 @@ details.more[open]>summary::before{transform:rotate(90deg);transform-origin:2px 
   .tbl-box table{display:table!important;min-width:0;font-size:10px}
   .mtbl{display:none!important}
   th,td{padding:6px 7px} th{font-size:9px}
-  .wtb{font-size:10px} .wtb td,.wtb th{padding:6px 7px} .wtb td b,.wtb td:first-child span:first-child,.wtb tfoot td{font-size:11px} .wtb .sub{font-size:8px} .wtb .mini em{width:34px;height:5px} .cmts{padding:2px 12px} .cmts .row{font-size:10px;padding:5px 0;grid-template-columns:160px 1fr}
+  .wtb{font-size:10px;min-width:0} .wtb td.cc,.wtb th.cc{font-size:9px;min-width:0;width:30%} .wtb td,.wtb th{padding:6px 7px} .wtb td b,.wtb td:first-child span:first-child,.wtb tfoot td{font-size:11px} .wtb .sub{font-size:8px} .wtb .mini em{width:34px;height:5px} .cmts{padding:2px 12px} .cmts .row{font-size:10px;padding:5px 0;grid-template-columns:160px 1fr}
   th:first-child,td:first-child{min-width:0;width:30%}
   .mini em{width:34px}
   .tickets{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -403,11 +406,6 @@ details.more[open]>summary::before{transform:rotate(90deg);transform-origin:2px 
     <section>
       <div class="sec-head"><h2>주간 실적표</h2><p id="tblSub"></p></div>
       <div class="tbl-box" id="tbl"></div>
-    </section>
-
-    <section id="cmtSec" hidden>
-      <div class="sec-head"><h2>이번 주 코멘트</h2></div>
-      <div class="panel cmts" id="cmts"></div>
     </section>
 
 
@@ -578,9 +576,9 @@ function render(){
   const sumD=C.prevDate?tr.reduce((a,r)=>a+(r.dT||0),0):null;
   const d=v=>v===null?'<span style="color:var(--muted)">첫 집계</span>':v>0?`<span class="plus">+${fmt(v)}</span>`:fmt(v);
   const bar=r=>`<span class="mini">${pct(r.rate)}<em><b style="width:${Math.min(100,r.rate*100)}%;background:${r.color}"></b></em></span>`;
-  $("tbl").innerHTML=tr.length?`<table class="wtb"><thead><tr><th>공연</th><th>공연일</th><th>판매율</th><th>유료 / 좌석</th><th>주간 증감</th><th>누적 매출</th></tr></thead><tbody>${
-    tr.map(r=>`<tr><td><div class="nmc"><i style="background:${r.color}"></i><div><span>${esc(r.name)}${r.ph==="ended"?' <span class="pill">종료</span>':""}</span><small class="sub num">초대 ${fmt(r.inv)} · 객단가 ${r.t?fmt(Math.round(r.rev/r.t)):"–"}원</small></div></div></td><td class="num">${md(r.date)} · ${r.ph==="ended"?"종료":r.dday===0?"D-DAY":"D-"+r.dday}</td><td class="num">${bar(r)}</td><td class="num"><b>${fmt(r.t)}</b> <span class="mu">/ ${fmt(r.seats)}</span></td><td class="num">${d(r.dT)}</td><td class="num">${fmt(r.rev)}</td></tr>`).join("")
-  }</tbody><tfoot><tr><td>합계 <small class="sub num" style="display:inline;margin-left:6px">초대 ${fmt(sumI)}</small></td><td></td><td class="num">${sumS?pct(sumT/sumS):"–"}</td><td class="num">${fmt(sumT)} <span class="mu">/ ${fmt(sumS)}</span></td><td class="num">${d(sumD)}</td><td class="num">${fmt(sumR)}</td></tr></tfoot></table>
+  $("tbl").innerHTML=tr.length?`<table class="wtb"><thead><tr><th>공연</th><th>공연일</th><th>판매율</th><th>유료 / 좌석</th><th>주간 증감</th><th>누적 매출</th><th class="cc">코멘트</th></tr></thead><tbody>${
+    tr.map(r=>`<tr><td><div class="nmc"><i style="background:${r.color}"></i><div><span>${esc(r.name)}${r.ph==="ended"?' <span class="pill">종료</span>':""}</span><small class="sub num">초대 ${fmt(r.inv)} · 객단가 ${r.t?fmt(Math.round(r.rev/r.t)):"–"}원</small></div></div></td><td class="num">${md(r.date)} · ${r.ph==="ended"?"종료":r.dday===0?"D-DAY":"D-"+r.dday}</td><td class="num">${bar(r)}</td><td class="num"><b>${fmt(r.t)}</b> <span class="mu">/ ${fmt(r.seats)}</span></td><td class="num">${d(r.dT)}</td><td class="num">${fmt(r.rev)}</td><td class="cc">${r.note.trim()?esc(r.note):'<span class="mu">–</span>'}</td></tr>`).join("")
+  }</tbody><tfoot><tr><td>합계 <small class="sub num" style="display:inline;margin-left:6px">초대 ${fmt(sumI)}</small></td><td></td><td class="num">${sumS?pct(sumT/sumS):"–"}</td><td class="num">${fmt(sumT)} <span class="mu">/ ${fmt(sumS)}</span></td><td class="num">${d(sumD)}</td><td class="num">${fmt(sumR)}</td><td></td></tr></tfoot></table>
   <div class="mtbl">${tr.map(r=>`<div class="mrow">
     <div class="mh"><div class="nmc"><i style="background:${r.color}"></i><span>${esc(r.name)}</span></div><span class="md">${r.ph==="ended"?"종료":r.dday===0?"D-DAY":"D-"+r.dday}</span></div>
     <div class="mg">
@@ -588,14 +586,11 @@ function render(){
       <div><span>유료 매수</span><b class="num">${fmt(r.t)}<small>/${fmt(r.seats)}</small></b><small class="num">초대 ${fmt(r.inv)} · 주간 ${d(r.dT)}</small></div>
       <div><span>누적 매출</span><b class="num">${fmt(r.rev)}</b></div>
       <div><span>평균 객단가</span><b class="num">${r.t?fmt(Math.round(r.rev/r.t)):"–"}</b></div>
-    </div></div>`).join("")}
+    </div>${r.note.trim()?`<div class="mcmt">${esc(r.note)}</div>`:""}</div>`).join("")}
     <div class="mrow mtot"><div class="mh"><span>합계</span><span class="md">${tr.length}편</span></div>
     <div class="mg"><div><span>판매율</span><b class="num">${sumS?pct(sumT/sumS):"–"}</b></div><div><span>유료 매수</span><b class="num">${fmt(sumT)}<small>/${fmt(sumS)}</small></b><small class="num">초대 ${fmt(sumI)} · 주간 ${d(sumD)}</small></div><div><span>누적 매출</span><b class="num">${fmt(sumR)}</b></div><div><span>평균 객단가</span><b class="num">${sumT?fmt(Math.round(sumR/sumT)):"–"}</b></div></div></div>
   </div>`:`<p class="empty" style="padding:20px">기준일에 판매 중인 공연이 없어요.</p>`;
 
-  const cm=tr.filter(r=>r.note.trim());
-  $("cmtSec").hidden=!cm.length;
-  $("cmts").innerHTML=cm.map(r=>`<div class="row"><b><i style="background:${r.color}"></i>${esc(short(r.name))}</b><span>${esc(r.note)}</span></div>`).join("");
   // cards
   if($("tickets"))$("tickets").innerHTML=sell.length?sell.map(r=>`<article class="sc">
       <div class="sc-h"><i style="background:${r.color}"></i><b title="${esc(r.name)}">${esc(r.name)}</b><span class="dd num">${r.dday===0?"D-DAY":"D-"+r.dday}</span></div>
