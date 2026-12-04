@@ -185,19 +185,24 @@ tfoot td{font-weight:700;border-bottom:0}
 .settle b.plus{color:var(--accent-ink)}
 .end-row{align-items:flex-start!important}
 .wtb{min-width:1080px;font-size:17px}
-.wtb th.cc,.wtb td.cc{text-align:left;white-space:pre-wrap;width:32%;min-width:280px;font-size:15px;line-height:1.55;color:var(--ink2);border-left:1px solid var(--line)}
+.wtb{table-layout:fixed}
+.wtb col.c1{width:21%} .wtb col.c2{width:13%} .wtb col.c3{width:14%} .wtb col.c4{width:11%} .wtb col.c5{width:8%} .wtb col.c6{width:11%} .wtb col.c7{width:22%}
+.wtb th,.wtb td{padding-left:24px;padding-right:24px}
+.wtb th.cc,.wtb td.cc{text-align:left;white-space:pre-wrap;font-size:16px;line-height:1.5;color:var(--ink)}
+.wtb td.cc{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.wtb td:first-child{white-space:normal}
 .wtb th.cc{font-size:13px;color:var(--muted);font-weight:600}
 .mcmt{font-size:14px;color:var(--ink2);background:var(--bg);border-radius:10px;padding:10px 12px;white-space:pre-wrap;line-height:1.55}
 .wtb th{font-size:13px;padding:14px 20px}
 .wtb td{padding:20px 20px}
-.wtb td:first-child{min-width:240px}
+
 .wtb td:first-child span:first-child{font-weight:700;font-size:18px}
 .wtb .nmc i{width:10px;height:10px;margin-top:8px}
 .wtb .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;font-weight:400}
 .wtb .mu{color:var(--muted);font-size:14px}
 .wtb td b{font-weight:700;font-size:19px}
 .wtb .mini{gap:10px;font-weight:700}
-.wtb .mini em{width:90px;height:7px;border-radius:4px}
+.wtb .mini em{width:70px;height:7px;border-radius:4px}
 .wtb tfoot td{font-size:18px;background:var(--bg)}
 .cmts{display:flex;flex-direction:column;padding:6px 24px}
 .cmts .row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -576,7 +581,7 @@ function render(){
   const sumD=C.prevDate?tr.reduce((a,r)=>a+(r.dT||0),0):null;
   const d=v=>v===null?'<span style="color:var(--muted)">첫 집계</span>':v>0?`<span class="plus">+${fmt(v)}</span>`:fmt(v);
   const bar=r=>`<span class="mini">${pct(r.rate)}<em><b style="width:${Math.min(100,r.rate*100)}%;background:${r.color}"></b></em></span>`;
-  $("tbl").innerHTML=tr.length?`<table class="wtb"><thead><tr><th>공연</th><th>공연일</th><th>판매율</th><th>유료 / 좌석</th><th>주간 증감</th><th>누적 매출</th><th class="cc">코멘트</th></tr></thead><tbody>${
+  $("tbl").innerHTML=tr.length?`<table class="wtb"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup><thead><tr><th>공연</th><th>공연일</th><th>판매율</th><th>유료 / 좌석</th><th>주간 증감</th><th>누적 매출</th><th class="cc">코멘트</th></tr></thead><tbody>${
     tr.map(r=>`<tr><td><div class="nmc"><i style="background:${r.color}"></i><div><span>${esc(r.name)}${r.ph==="ended"?' <span class="pill">종료</span>':""}</span><small class="sub num">초대 ${fmt(r.inv)} · 객단가 ${r.t?fmt(Math.round(r.rev/r.t)):"–"}원</small></div></div></td><td class="num">${md(r.date)} · ${r.ph==="ended"?"종료":r.dday===0?"D-DAY":"D-"+r.dday}</td><td class="num">${bar(r)}</td><td class="num"><b>${fmt(r.t)}</b> <span class="mu">/ ${fmt(r.seats)}</span></td><td class="num">${d(r.dT)}</td><td class="num">${fmt(r.rev)}</td><td class="cc">${r.note.trim()?esc(r.note):'<span class="mu">–</span>'}</td></tr>`).join("")
   }</tbody><tfoot><tr><td>합계 <small class="sub num" style="display:inline;margin-left:6px">초대 ${fmt(sumI)}</small></td><td></td><td class="num">${sumS?pct(sumT/sumS):"–"}</td><td class="num">${fmt(sumT)} <span class="mu">/ ${fmt(sumS)}</span></td><td class="num">${d(sumD)}</td><td class="num">${fmt(sumR)}</td><td></td></tr></tfoot></table>
   <div class="mtbl">${tr.map(r=>`<div class="mrow">
