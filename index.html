@@ -184,6 +184,16 @@ tfoot td{font-weight:700;border-bottom:0}
 .settle b{font-weight:600;color:var(--ink)}
 .settle b.plus{color:var(--accent-ink)}
 .end-row{align-items:flex-start!important}
+.ptabs{display:flex;gap:2px;background:var(--surface);border-radius:12px;padding:4px;align-self:flex-start;margin-top:-28px;position:sticky;top:8px;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ptabs button{background:none;border:0;padding:8px 18px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ptabs button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+.ptabs .cnt{font-size:12px;opacity:.7}
+.ptabs .cnt:empty{display:none}
+.page{display:flex;flex-direction:column;gap:56px}
+.ptbl{min-width:820px}
+.ptbl td b{font-weight:700;color:var(--accent-ink)}
+details.foot>summary{font-size:12px}
+details.foot>p{margin:4px 0 0}
 .foot{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
 
 /* editor */
@@ -278,7 +288,9 @@ details.more[open]>summary::before{transform:rotate(90deg);transform-origin:2px 
   body{background:#fff;padding:0;font-size:11px}
   .wrap{max-width:none;padding:0;gap:16px}
   #main{gap:16px!important}
-  .editor,#tip,.tools,.pdf-tip{display:none!important}
+  .editor,#tip,.tools,.pdf-tip,.ptabs,details.foot{display:none!important}
+  [data-page="week"][hidden],[data-page="past"][hidden]{display:flex!important}
+  .page{gap:16px}
   .logo{height:26px}
   .logo.light{display:block!important} .logo.dark{display:none!important}
   .asof select{background:none;padding:0;border:0;background-image:none;font-size:12px}
@@ -335,7 +347,14 @@ details.more[open]>summary::before{transform:rotate(90deg);transform-origin:2px 
 
   <div id="loading" class="empty">판매 데이터를 불러오는 중이에요…</div>
 
+  <nav class="ptabs" id="ptabs" role="tablist" aria-label="페이지">
+    <button type="button" role="tab" data-p="week" aria-selected="true">주간 보고</button>
+    <button type="button" role="tab" data-p="past" aria-selected="false">지난 공연<span class="cnt" id="pastN"></span></button>
+    <button type="button" role="tab" data-p="edit" aria-selected="false">입력</button>
+  </nav>
+
   <div id="main" hidden style="display:flex;flex-direction:column;gap:56px">
+   <div data-page="week" class="page">
     <div class="top">
       <div class="goal" id="goal"></div>
       <div class="side" id="side"></div>
@@ -347,12 +366,12 @@ details.more[open]>summary::before{transform:rotate(90deg);transform-origin:2px 
     </section>
 
     <section>
-      <div class="sec-head"><h2>판매 중인 공연</h2><p>공연일이 가까운 순</p></div>
+      <div class="sec-head"><h2>판매 중인 공연</h2></div>
       <div class="tickets" id="tickets"></div>
     </section>
 
     <section>
-      <div class="sec-head"><h2>판매율 추이</h2><p>공연일(D-day) 기준으로 맞춰 비교</p></div>
+      <div class="sec-head"><h2>판매율 추이</h2><p>D-day 기준 비교</p></div>
       <div class="panel">
         <div class="legend" id="legend"></div>
         <div class="chart-box" id="chart"></div>
@@ -360,15 +379,20 @@ details.more[open]>summary::before{transform:rotate(90deg);transform-origin:2px 
       </div>
     </section>
 
-    <div class="two">
-      <section><div class="sec-head"><h2>오픈 예정</h2></div><div class="panel list" id="upcoming"></div></section>
-      <section><div class="sec-head"><h2>종료 공연</h2></div><div class="panel list" id="ended"></div></section>
-    </div>
+    <section id="upSec" hidden><div class="sec-head"><h2>오픈 예정</h2></div><div class="panel list" id="upcoming"></div></section>
 
-    <p class="foot">데이터는 달서아트센터 담당자의 구글 시트에 저장돼요. · 티켓 판매 수입금 = 기 수입금(이전 공연 입장료 수입) + 기획공연 수익(최종 정산을 마친 공연은 수수료를 뺀 실제 수익금, 정산 전 공연은 누적 매출) · 판매율 = 유료 판매매수 ÷ 총 좌석 수(회차당 좌석 × 회차) · 객석 점유율 = (유료 + 초대) ÷ 총 좌석 수 · 수수료 = 전체 판매금 − 실제 수익금<br>평균 객단가 = 누적 매출 ÷ 유료 판매매수 (티켓 1매당 평균 결제 금액)</p>
+    <details class="more foot"><summary>지표 계산 방식</summary><p class="foot">데이터는 달서아트센터 담당자의 구글 시트에 저장돼요. · 티켓 판매 수입금 = 기 수입금(이전 공연 입장료 수입) + 기획공연 수익(최종 정산을 마친 공연은 수수료를 뺀 실제 수익금, 정산 전 공연은 누적 매출) · 판매율 = 유료 판매매수 ÷ 총 좌석 수(회차당 좌석 × 회차) · 객석 점유율 = (유료 + 초대) ÷ 총 좌석 수 · 수수료 = 전체 판매금 − 실제 수익금<br>평균 객단가 = 누적 매출 ÷ 유료 판매매수 (티켓 1매당 평균 결제 금액)</p></details>
+   </div>
+
+   <div data-page="past" class="page" hidden>
+    <section>
+      <div class="sec-head"><h2>지난 공연</h2><p id="pastSub"></p></div>
+      <div class="tbl-box" id="ended"></div>
+    </section>
+   </div>
   </div>
 
-  <section id="editor" class="editor">
+  <section id="editor" class="editor" data-page="edit" hidden>
     <div class="ed-head"><h2>데이터 입력</h2><div class="ed-who" id="edWho"></div></div>
     <div id="gate" class="gate">
       <input id="who" autocomplete="name" placeholder="이름" aria-label="이름">
@@ -476,7 +500,7 @@ function compute(){
 function renderGoal(C,sell){
   const inc=incomeAt(C.asof),prev=C.prevDate?incomeAt(C.prevDate):null,goal=S.goal;
   const amt=inc?inc.amount:0;
-  if(!inc&&!goal){$("goal").innerHTML=`<span class="eyebrow">2026년 티켓 판매 수입금</span><p class="empty">아래 입력 패널의 ‘기 수입금·목표’에서 금액을 넣어 주세요.</p>`}
+  if(!inc&&!goal){$("goal").innerHTML=`<span class="eyebrow">2026년 티켓 판매 수입금</span><p class="empty">‘입력’ 탭에서 기 수입금과 목표를 넣어 주세요.</p>`}
   else{
     const r=goal?amt/goal:0,over=goal&&amt>goal;
     const scale=Math.max(1,r);           // 초과하면 막대 전체를 실적 기준으로 두고 목표 위치에 눈금 표시
@@ -545,12 +569,26 @@ function render(){
   renderChart(C);
 
   const up=C.rows.filter(r=>r.ph==="upcoming");
-  $("upcoming").innerHTML=up.length?up.map(r=>`<div class="row"><div><div>${esc(r.name)}</div><div class="m">${esc(r.series)} · ${md(r.date)} · ${fmt(r.seats)}석</div></div><div class="m num" style="white-space:nowrap">${r.openDate?md(r.openDate)+" 오픈":"오픈일 미정"}</div></div>`).join(""):`<p class="empty">예정된 공연이 없어요.</p>`;
+  $("upcoming").innerHTML=up.length?up.map(r=>`<div class="row"><div><div>${esc(r.name)}</div><div class="m">${esc(r.series)} · ${md(r.date)} · ${fmt(r.seats)}석</div></div><div class="m num" style="white-space:nowrap">${r.openDate?md(r.openDate)+" 오픈":"오픈일 미정"}</div></div>`).join(""):"";
+  $("upSec").hidden=!up.length;
   const en=C.rows.filter(r=>r.ph==="ended").reverse();
-  $("ended").innerHTML=en.length?en.map(r=>{const st=r.st,fee=st?st.gross-st.net:0;
-    return `<div class="row end-row"><div><div>${esc(r.name)}</div><div class="m">${md(r.date)} · 유료 ${fmt(r.t)}매 · 초대 ${fmt(r.inv)}매 · 점유율 ${pct(r.occ)}</div>
-    ${st?`<div class="settle num"><span>전체 판매금 <b>${won(st.gross)}</b></span><span>수수료 <b>${won(fee)}</b>${st.gross?` (${(fee/st.gross*100).toFixed(1)}%)`:""}</span><span>실제 수익금 <b class="plus">${won(st.net)}</b></span></div>`:`<div class="m">누적 매출 ${won(r.rev)} · <span style="color:var(--accent-ink)">최종 정산 전</span></div>`}</div>
-    <div class="num" style="font-weight:700;white-space:nowrap">${pct(r.rate)}</div></div>`}).join(""):`<p class="empty">아직 종료된 공연이 없어요.</p>`;
+  $("pastN").textContent=en.length?en.length:"";
+  const nSt=en.filter(r=>r.st).length;
+  $("pastSub").textContent=en.length?`${en.length}편 · 정산 완료 ${nSt}편`:"";
+  const gOf=r=>r.st?r.st.gross:r.rev,nOf=r=>r.st?r.st.net:null;
+  const eT=en.reduce((a,r)=>a+r.t,0),eI=en.reduce((a,r)=>a+r.inv,0),eS=en.reduce((a,r)=>a+(r.seats||0),0),eG=en.reduce((a,r)=>a+gOf(r),0),eN=en.reduce((a,r)=>a+(r.st?r.st.net:0),0),eF=en.reduce((a,r)=>a+(r.st?r.st.gross-r.st.net:0),0);
+  const pre='<span style="color:var(--muted)">정산 전</span>';
+  $("ended").innerHTML=en.length?`<table class="ptbl"><thead><tr><th>공연</th><th>공연일</th><th>유료</th><th>초대</th><th>판매율</th><th>점유율</th><th>판매금</th><th>수수료</th><th>실제 수익금</th></tr></thead><tbody>${
+    en.map(r=>`<tr><td><div class="nmc"><i style="background:${r.color}"></i><span>${esc(r.name)}</span></div></td><td>${md(r.date)}</td><td class="num">${fmt(r.t)}</td><td class="num">${fmt(r.inv)}</td><td class="num">${pct(r.rate)}</td><td class="num">${pct(r.occ)}</td><td class="num">${fmt(gOf(r))}</td><td class="num">${r.st?fmt(r.st.gross-r.st.net):"–"}</td><td class="num">${r.st?`<b>${fmt(r.st.net)}</b>`:pre}</td></tr>`).join("")
+  }</tbody><tfoot><tr><td>합계 ${en.length}편</td><td></td><td class="num">${fmt(eT)}</td><td class="num">${fmt(eI)}</td><td class="num">${eS?pct(eT/eS):"–"}</td><td class="num">${eS?pct((eT+eI)/eS):"–"}</td><td class="num">${fmt(eG)}</td><td class="num">${fmt(eF)}</td><td class="num">${fmt(eN)}</td></tr></tfoot></table>
+  <div class="mtbl">${en.map(r=>`<div class="mrow">
+    <div class="mh"><div class="nmc"><i style="background:${r.color}"></i><span>${esc(r.name)}</span></div><span class="md">${md(r.date)}</span></div>
+    <div class="mg">
+      <div><span>판매율</span><b class="num">${pct(r.rate)}</b><small class="num">점유 ${pct(r.occ)}</small></div>
+      <div><span>유료</span><b class="num">${fmt(r.t)}</b><small class="num">초대 ${fmt(r.inv)}</small></div>
+      <div><span>판매금</span><b class="num">${fmt(gOf(r))}</b></div>
+      <div><span>실제 수익금</span><b class="num">${r.st?fmt(r.st.net):pre}</b></div>
+    </div></div>`).join("")}</div>`:`<p class="empty" style="padding:20px 24px">아직 끝난 공연이 없어요.</p>`;
 
   renderEditor(C);
 }
@@ -728,6 +766,15 @@ function bindEditor(){
 }
 
 $("asofSel").onchange=e=>{S.asof=e.target.value;render()};
+function showPage(p,push){
+  if(!["week","past","edit"].includes(p))p="week";
+  document.querySelectorAll("[data-page]").forEach(el=>el.hidden=el.dataset.page!==p);
+  document.querySelectorAll("#ptabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p===p));
+  if(push)history.replaceState(null,"",p==="week"?location.pathname+location.search:"#"+p);
+}
+document.querySelectorAll("#ptabs button").forEach(b=>b.onclick=()=>{showPage(b.dataset.p,true);window.scrollTo({top:0})});
+window.addEventListener("hashchange",()=>showPage(location.hash.slice(1)));
+showPage(location.hash.slice(1));
 function doPrint(){
   const old=document.title,d=(S.asof||today()).replace(/-/g,"").slice(2);
   document.title=`DSAC_티켓판매보고_${d}`;
